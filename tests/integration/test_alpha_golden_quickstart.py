@@ -13,7 +13,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).parents[2]
-VERSION = "1.0.4"
+VERSION = "1.1.0"
 
 
 def _run(

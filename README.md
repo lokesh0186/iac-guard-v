@@ -1,10 +1,5 @@
 # IaC-Guard-V
 
-> This branch contains the unpublished 1.0.4 cancellation-fix candidate.
-> Version-pinned index installation below applies after owner-approved publication;
-> candidate validation installs the reviewed non-editable wheel directly.
-
-
 [![PyPI](https://img.shields.io/pypi/v/iac-guard-v)](https://pypi.org/project/iac-guard-v/)
 [![Python compatibility](https://github.com/lokesh0186/iac-guard-v/actions/workflows/python-compat.yml/badge.svg?branch=main)](https://github.com/lokesh0186/iac-guard-v/actions/workflows/python-compat.yml)
 [![License](https://img.shields.io/pypi/l/iac-guard-v)](LICENSE)
@@ -40,15 +35,31 @@ remain unqualified. Existing 3.3.0–3.3.30 profiles are unchanged.
 
 ## Install
 
-IaC-Guard-V 1.0 supports Python 3.10, 3.11, 3.12, and 3.13. Python 3.14 is not in the
-1.0 support matrix.
+IaC-Guard-V 1.1 supports Python 3.10, 3.11, 3.12, and 3.13. Python 3.14 is not in the
+1.1 support matrix.
 
 ```bash
-python -m pip install 'iac-guard-v==1.0.4'
+python -m pip install 'iac-guard-v==1.1.0'
 iac-guard --version
 iac-guard doctor --mode native --format json
 iac-guard properties list
 ```
+
+## Check a rendered ServiceMonitor
+
+Does a monitor select the expected Service and named TCP port? Use this
+standalone check on trusted YAML before target relabeling. Supply the scheme
+when the endpoint must use HTTPS, even if its port already has that name.
+
+```bash
+iac-guard-monitor-link --default-namespace app \
+  --monitor observability/demo --service app/demo \
+  --port metrics --scheme https --format json < render.yaml
+```
+
+See [1.1.0 examples, exit codes and input limits](RELEASE_NOTES_1_1_0.md).
+A match covers only the declared Service link. Continue using the full
+verification contract for workload port resolution.
 
 ## First Kubernetes result
 
@@ -202,7 +213,7 @@ Third-party tools retain their own licenses and trademarks.
 
 ### Cooperative cancellation
 
-The 1.0.4 candidate CLI handles SIGINT and SIGTERM with bounded cleanup of its
+Since 1.0.4 the CLI handles SIGINT and SIGTERM with bounded cleanup of its
 owned scanner group before returning nonzero. The runner requires default SIGCHLD
 and exclusive ownership of its child waits. Linux and macOS are exercised; native
 Windows descendant cleanup is not qualified. SIGKILL, a crashed/unresponsive

@@ -22,7 +22,7 @@ from packaging.specifiers import SpecifierSet
 
 
 ROOT = Path(__file__).parents[2]
-VERSION = "1.0.4"
+VERSION = "1.1.0"
 FORBIDDEN_DISTRIBUTION_PARTS = {
     "benchmark",
     "runs",
@@ -78,6 +78,7 @@ ALLOWED_SDIST_ROOT_FILES = {
     "RELEASE_NOTES_1_0_2.md",
     "RELEASE_NOTES_1_0_3.md",
     "RELEASE_NOTES_1_0_4.md",
+    "RELEASE_NOTES_1_1_0.md",
     "CHECKOV_AUTHORITY_SURFACE.md",
     "SUPPORT_POLICY.md",
     "SUPPORT.md",
@@ -423,6 +424,25 @@ def test_wheel_installs_and_runs_outside_source_checkout(
     assert version.returncode == 0, version.stderr
     assert version.stdout.strip() == f"iac-guard {VERSION}"
 
+    # Ensure the additional executable ships in the same wheel and works offline.
+    companion = subprocess.run(
+        [sys.executable, "-c",
+         f"import sys; sys.path.insert(0, {str(installed)!r}); "
+         "from iac_guard_v.monitor_link import main; raise SystemExit(main())",
+         "--monitor", "app/demo", "--service", "app/web", "--port", "metrics",
+         "--default-namespace", "app", "--format", "json"],
+        input=(
+            "apiVersion: monitoring.coreos.com/v1\nkind: ServiceMonitor\n"
+            "metadata: {name: demo}\nspec: {selector: {}, endpoints: [{port: metrics}]}\n"
+            "---\napiVersion: v1\nkind: Service\nmetadata: {name: web}\n"
+            "spec: {ports: [{name: metrics, port: 8080}]}\n"
+        ),
+        cwd=tmp_path, env=environment, capture_output=True, text=True, timeout=60,
+    )
+    assert companion.returncode == 0, companion.stderr
+    assert json.loads(companion.stdout)["result"] == "MATCH"
+    assert (installed / "bin" / "iac-guard-monitor-link").is_file()
+
     help_result = run(["--help"])
     assert help_result.returncode == 0, help_result.stderr
     for command in ("scan", "differential", "lock", "init", "pr"):
@@ -488,7 +508,7 @@ def test_public_stable_docs_state_current_boundaries() -> None:
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     for statement in (
         "fail-closed verifier for declared infrastructure invariants",
-        "python -m pip install 'iac-guard-v==1.0.4'",
+        "python -m pip install 'iac-guard-v==1.1.0'",
         "iac-guard doctor --mode native",
         "exact set of 18 native properties",
         "Python 3.14 is not in the",
@@ -534,7 +554,7 @@ def test_public_stable_docs_state_current_boundaries() -> None:
         assert statement in release_notes
 
     citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
-    assert "version: 1.0.4" in citation
+    assert "version: 1.1.0" in citation
     assert 'doi: "10.5281/zenodo.22088272"' in citation
 
     security_model = (ROOT / "SECURITY_MODEL.md").read_text(encoding="utf-8")

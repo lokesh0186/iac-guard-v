@@ -3,7 +3,20 @@
 All notable product changes will be documented here. The frozen QRS 2026 research
 artifact has its own immutable provenance and is not rewritten by this changelog.
 
-## [1.0.2] - Unreleased maintenance candidate
+## [1.1.0]
+
+- Add [iac-guard-monitor-link](RELEASE_NOTES_1_1_0.md) to check a rendered ServiceMonitor
+  against an expected Service and named port, with an optional scheme check.
+
+## [1.0.4]
+
+- Handle CLI cancellation with bounded cleanup of scanner process groups.
+
+## [1.0.3]
+
+- Qualify Checkov 3.4.3 for Terraform CKV_AWS_3.
+
+## [1.0.2]
 
 - Disable the optional Checkov package-update advisory only in the controlled
   launcher; retain source-only execution and all runtime provenance checks.

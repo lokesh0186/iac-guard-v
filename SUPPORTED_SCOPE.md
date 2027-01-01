@@ -1,7 +1,11 @@
-# Supported scope for IaC-Guard-V 1.0
+# Supported scope for IaC-Guard-V 1.1
 
-This document is the release-facing support boundary for `iac-guard-v==1.0.0`.
+This document is the release-facing support boundary for `iac-guard-v==1.1.0`.
 Anything not listed here is not silently supported.
+
+The [iac-guard-monitor-link diagnostic](RELEASE_NOTES_1_1_0.md) checks an explicitly
+named ServiceMonitor and Service before relabeling, with an optional scrape
+scheme comparison. It does not evaluate workloads or extend native V1 verdicts.
 
 ## Supported artifacts and materializers
 
