@@ -1,7 +1,7 @@
 """D6 policy truth table, exception binding, and provenance boundary."""
 from __future__ import annotations
 
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 
 import pytest
 
@@ -158,9 +158,12 @@ def _record(
     identity=IDENTITY,
     origin: ExceptionOrigin = ExceptionOrigin.TRUSTED_BASE,
     created: date = date(2026, 1, 1),
-    expires: date = date(2026, 12, 31),
+    expires: date | None = None,
     resolved_target=None,
 ) -> ExceptionRecord:
+    # Operator evaluation uses the UTC clock. Explicit expiry cases keep their own dates.
+    if expires is None:
+        expires = datetime.now(timezone.utc).date() + timedelta(days=1)
     if resolved_target is None:
         resolved_target = ResolvedTargetBinding(
             identity, "main.tf", ArtifactKind.TERRAFORM_HCL, identity.scope

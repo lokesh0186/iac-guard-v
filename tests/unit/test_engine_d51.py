@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import hashlib
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
@@ -271,7 +271,8 @@ def test_real_target_suppression_does_not_create_global_policy_failure(
     result = execute(monkeypatch, baseline_request, candidate_request, baseline, candidate)
     exception = ExceptionRecord(
         "EX-SUPPRESS", IDENTITY, "accepted suppression", "security-team",
-        date(2026, 1, 1), date(2026, 12, 31), ExceptionOrigin.TRUSTED_BASE,
+        date(2026, 1, 1), datetime.now(timezone.utc).date() + timedelta(days=1),
+        ExceptionOrigin.TRUSTED_BASE,
         frozenset({Outcome.SUPPRESSED}),
         result.target_outcomes[0].binding,
     )
