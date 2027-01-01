@@ -1,11 +1,11 @@
-name: Clean release profile for 1.1.0
+name: Full PR profile for 1.1.0
 on:
   push:
-    branches: [ci/proof-monitor-link]
+    branches: [ci/monitor-matrix-proof]
 permissions:
   contents: read
 jobs:
-  release-proof:
+  pr-proof:
     if: github.repository == 'lokesh0186/iac-guard-v'
     runs-on: ubuntu-latest
     timeout-minutes: 50
@@ -17,15 +17,19 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
-          python-version: "3.12"
+          python-version: |
+            3.10
+            3.11
+            3.13
+            3.12
       - name: Set up the reviewed testing harness
         run: |
           test "$(git rev-parse HEAD)" = 6ad2e16fb653f80f41eea290c200af31a3a5bb54
           python tools/ensure_ci_freeze_tag.py
           python -m venv --copies .venv-nox
           python -m pip --python .venv-nox/bin/python install --no-compile -r tools/testing/requirements-nox.txt
-      - name: Run the entire fresh release profile
+      - name: Run the entire PR profile
         run: |
-          .venv-nox/bin/nox -s release
+          .venv-nox/bin/nox -s pr
           git diff --exit-code HEAD
-          cat .test-results/*-release/summary.json
+          cat .test-results/*-pr/summary.json
