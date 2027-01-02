@@ -3,6 +3,12 @@
 All notable product changes will be documented here. The frozen QRS 2026 research
 artifact has its own immutable provenance and is not rewritten by this changelog.
 
+## [1.2.0]
+
+- Extend [iac-guard-monitor-link](RELEASE_NOTES_1_2_0.md) to check named or
+  numeric ServiceMonitor targets against a selected Pod template. Optionally
+  check the Service forwarding port against the same declaration.
+
 ## [1.1.0]
 
 - Add [iac-guard-monitor-link](RELEASE_NOTES_1_1_0.md) to check a rendered ServiceMonitor

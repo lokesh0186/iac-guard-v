@@ -35,11 +35,11 @@ remain unqualified. Existing 3.3.0–3.3.30 profiles are unchanged.
 
 ## Install
 
-IaC-Guard-V 1.1 supports Python 3.10, 3.11, 3.12, and 3.13. Python 3.14 is not in the
-1.1 support matrix.
+IaC-Guard-V 1.2 supports Python 3.10, 3.11, 3.12, and 3.13. Python 3.14 is not in the
+1.2 support matrix.
 
 ```bash
-python -m pip install 'iac-guard-v==1.1.0'
+python -m pip install 'iac-guard-v==1.2.0'
 iac-guard --version
 iac-guard doctor --mode native --format json
 iac-guard properties list
@@ -57,9 +57,18 @@ iac-guard-monitor-link --default-namespace app \
   --port metrics --scheme https --format json < render.yaml
 ```
 
-See [1.1.0 examples, exit codes and input limits](RELEASE_NOTES_1_1_0.md).
-A match covers only the declared Service link. Continue using the full
-verification contract for workload port resolution.
+For an endpoint that uses `targetPort`, check the Pod template and expected
+container port. Supply `--port` as well to check that a named Service port
+forwards to that declaration.
+
+```bash
+iac-guard-monitor-link --default-namespace app \
+  --monitor app/demo --service app/demo --workload Deployment/app/demo \
+  --container server --container-port 9100 --format json < render.yaml
+```
+
+See [1.2.0 examples, exit codes and input limits](RELEASE_NOTES_1_2_0.md).
+These static checks cannot prove live scraping or listener behavior.
 
 ## First Kubernetes result
 

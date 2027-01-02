@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "iac-guard-v"
-version = "1.1.0"
+version = "1.2.0"
 description = "Fail-closed verification of declared infrastructure invariants over protected IaC"
 readme = "README.md"
 requires-python = ">=3.10,<3.14"
@@ -94,6 +94,7 @@ only-include = [
   "RELEASE_NOTES_1_0_3.md",
   "RELEASE_NOTES_1_0_4.md",
   "RELEASE_NOTES_1_1_0.md",
+  "RELEASE_NOTES_1_2_0.md",
     "CHECKOV_AUTHORITY_SURFACE.md",
   "SUPPORT_POLICY.md",
   "CONTRIBUTING.md",

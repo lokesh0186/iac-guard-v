@@ -22,7 +22,7 @@ from packaging.specifiers import SpecifierSet
 
 
 ROOT = Path(__file__).parents[2]
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 FORBIDDEN_DISTRIBUTION_PARTS = {
     "benchmark",
     "runs",
@@ -79,6 +79,7 @@ ALLOWED_SDIST_ROOT_FILES = {
     "RELEASE_NOTES_1_0_3.md",
     "RELEASE_NOTES_1_0_4.md",
     "RELEASE_NOTES_1_1_0.md",
+    "RELEASE_NOTES_1_2_0.md",
     "CHECKOV_AUTHORITY_SURFACE.md",
     "SUPPORT_POLICY.md",
     "SUPPORT.md",
@@ -508,7 +509,7 @@ def test_public_stable_docs_state_current_boundaries() -> None:
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     for statement in (
         "fail-closed verifier for declared infrastructure invariants",
-        "python -m pip install 'iac-guard-v==1.1.0'",
+        "python -m pip install 'iac-guard-v==1.2.0'",
         "iac-guard doctor --mode native",
         "exact set of 18 native properties",
         "Python 3.14 is not in the",
@@ -554,7 +555,7 @@ def test_public_stable_docs_state_current_boundaries() -> None:
         assert statement in release_notes
 
     citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
-    assert "version: 1.1.0" in citation
+    assert "version: 1.2.0" in citation
     assert 'doi: "10.5281/zenodo.22088272"' in citation
 
     security_model = (ROOT / "SECURITY_MODEL.md").read_text(encoding="utf-8")
