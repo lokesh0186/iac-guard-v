@@ -1,0 +1,41 @@
+name: Validate 1.2.0 release and PR profiles
+on:
+  push:
+    branches: [ci/monitor-target-validation]
+permissions:
+  contents: read
+jobs:
+  proof:
+    if: github.repository == 'lokesh0186/iac-guard-v'
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [release, pr]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 0126ca7fdbcc6d91ffec6256beba5a153fedd391
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: |
+            3.10
+            3.11
+            3.13
+            3.12
+      - name: Set up the reviewed testing harness
+        run: |
+          test "$(git rev-parse HEAD)" = 0126ca7fdbcc6d91ffec6256beba5a153fedd391
+          python tools/ensure_ci_freeze_tag.py
+          python -m venv --copies .venv-nox
+          python -m pip --python .venv-nox/bin/python install --no-compile -r tools/testing/requirements-nox.txt
+      - name: Run the entire profile
+        env:
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          .venv-nox/bin/nox -s "$PROFILE"
+          git diff --exit-code HEAD
+          cat .test-results/*-"$PROFILE"/summary.json
